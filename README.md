@@ -37,15 +37,18 @@ slider from Swiper, and the typeface is Montserrat from Google Fonts.
 ## Tests
 
 ```bash
-node --test tests/
+node --test tests/site.test.mjs
 ```
 
 The tests check that every page exists, that local links and images point at
-real files, and that the search filter matches titles case-insensitively.
+real files, that no page still contains placeholder copy or dead `#` links,
+and that the search filter matches titles case-insensitively.
 
 ## Notes and limits
 
-This is a front-end only site. The contact form does not send anywhere yet —
-it needs a form endpoint or a small backend before it can take real messages.
-Course data is written directly in the HTML, so adding a course means adding
-a card to `courses.html`.
+This is a front-end only site. The contact form posts to a Formspree
+endpoint, so messages go there rather than to a backend of its own. Course
+data is written directly in the HTML, so adding a course means adding a card
+to `courses.html`. The course catalogue, team names, testimonials and the
+achievement figures on the about page are sample content for the layout, not
+real enrolments or results.

@@ -28,3 +28,11 @@ test("course search matches titles case-insensitively", () => {
   assert.equal(matches("Python for Beginners", "design"), false);
   assert.equal(matches("Python for Beginners", ""), true);
 });
+
+test("no placeholder copy or dead links", () => {
+  for (const page of pages) {
+    const html = readFileSync(page, "utf8");
+    assert.doesNotMatch(html, /lorem ipsum/i, page);
+    assert.doesNotMatch(html, /href="#"/, page);
+  }
+});
